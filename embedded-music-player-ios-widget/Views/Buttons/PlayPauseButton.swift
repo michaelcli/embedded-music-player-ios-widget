@@ -10,6 +10,7 @@ import SwiftUI
 struct DepressingButton: ButtonStyle {
     func makeBody(configuration: Self.Configuration) -> some View {
         configuration.label
+            .animation(.interactiveSpring(duration: 0.3), value: configuration.isPressed)
             .scaleEffect(configuration.isPressed ? 0.9 : 1)
             .opacity(configuration.isPressed ? 0.5 : 1)
     }

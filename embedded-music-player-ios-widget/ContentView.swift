@@ -12,7 +12,7 @@ struct ContentView: View {
         PlayerView(songs: [
             Song(
                 title: "Black Friday (pretty like the sun)",
-                artistNames: ["Lost Frequencies", "Tom Odell"],
+                artistNames: ["Lost Frequencies", "Tom Odell", "Poppy InsertLastNameHere"],
                 thumbnailURL: "https://i.scdn.co/image/ab67616d0000b273a0fab1c9bdfc54357ddb89a6",
                 audioURL: "Amazing Grace",
                 duration: 114

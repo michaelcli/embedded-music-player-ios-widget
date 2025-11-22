@@ -62,21 +62,31 @@ struct SongDetailsView: View {
                     font: UIFont(name: "Roboto-Medium", size: 24)!,
                     leftFade: 1,
                     rightFade: 1,
-                    startDelay: 3
+                    startDelay: 5
                 )
                 .frame(width: 312, height: 32, alignment: .leading)
+                .mask {
+                    // Fade out the right end of the text
+                    LinearGradient(
+                        gradient: Gradient(stops: [
+                            // Fully opaque until most of the way across
+                            .init(color: .black, location: 0.95),
+                            // Fully transparent at the right edge
+                            .init(color: .clear, location: 1.0)
+                        ]),
+                        startPoint: .leading, // Start from the left (leading edge)
+                        endPoint: .trailing // End at the right (trailing edge)
+                    )
+                }
                 
                 Spacer()
                 
-                MarqueeText(
-                    text: song.artistNames.joined(separator: ", "),
-                    font: UIFont(name: "Roboto-Regular", size: 18)!,
-                    leftFade: 1,
-                    rightFade: 1,
-                    startDelay: 3
-                )
-                .foregroundStyle(Color.bar)
-                .frame(width: 312, height: 24, alignment: .leading)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    Text(song.artistNames.joined(separator: ", "))
+                        .font(.custom("Roboto-Regular", size: 18))
+                        .foregroundStyle(Color.bar)
+                        .frame(height: 24, alignment: .leading)
+                }
             }
             .frame(width: 312, height: 66)
         }
@@ -87,7 +97,7 @@ struct SongDetailsView: View {
 #Preview {
     SongDetailsView(song: Song(
         title: "Black Friday (pretty like the sun)",
-        artistNames: ["Lost Frequencies", "Tom Odell"],
+        artistNames: ["Lost Frequencies", "Tom Odell", "Poppy InsertLastNameHere"],
         thumbnailURL: "https://i.scdn.co/image/ab67616d0000b273a0fab1c9bdfc54357ddb89a6",
         audioURL: "",
         duration: 311))
