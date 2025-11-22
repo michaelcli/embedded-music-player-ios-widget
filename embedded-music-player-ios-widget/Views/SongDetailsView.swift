@@ -24,21 +24,35 @@ public class Song {
     }
 }
 
+struct SongImageView: View {
+    let song: Song
+    
+    @State private var pressed: Bool = false
+    
+    var body: some View {
+        AsyncImage(url: URL(string: song.thumbnailURL)) { image in
+            image.resizable()
+                .scaledToFill()
+                .frame(width: 88, height: 88)
+                .clipped()
+        } placeholder: {
+            
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 2))
+        .scaleEffect(pressed ? 0.9 : 1.0)
+        .animation(.spring(response: 0.3, dampingFraction: 0.6), value: pressed)
+        .onLongPressGesture(perform: {}) { pressingChanged in
+            pressed.toggle()
+        }
+    }
+}
+
 struct SongDetailsView: View {
     let song: Song
 
     var body: some View {
         HStack {
-            AsyncImage(url: URL(string: song.thumbnailURL)) { image in
-                image.resizable()
-                    .scaledToFill()
-                    .frame(width: 88, height: 88)
-                    .clipped()
-            } placeholder: {
-                
-            }
-            .clipShape(RoundedRectangle(cornerRadius: 2))
-            
+            SongImageView(song: song)
             Spacer()
             
             VStack(alignment: .leading) {
