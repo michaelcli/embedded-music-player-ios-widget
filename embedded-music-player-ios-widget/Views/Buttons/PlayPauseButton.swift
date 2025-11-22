@@ -25,7 +25,7 @@ struct PlayPauseButton: View {
             ZStack {
                 Circle()
                     .fill(Color.selected)
-                Image(playing ? "play" : "pause")
+                Image(playing ? "pause" : "play")
                     .resizable()
                     .foregroundStyle(.white)
                     .frame(width: 48, height: 48)
