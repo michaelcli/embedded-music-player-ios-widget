@@ -20,7 +20,7 @@ protocol PlaybackMetadataViewModelDelegate {
 }
 
 @Observable
-class PlaybackMetadataViewModel {
+public class PlaybackMetadataViewModel {
     let delegate: PlaybackMetadataViewModelDelegate?
     
     var repeating: Bool {

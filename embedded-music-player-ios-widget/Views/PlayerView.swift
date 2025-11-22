@@ -35,7 +35,7 @@ public class PlayerViewModel: PlaybackMetadataViewModelDelegate, ScrubberViewMod
         scrubberViewModel = ScrubberViewModel(totalDuration: currentSong.duration, delegate: self)
         playbackMetadataViewModel = PlaybackMetadataViewModel(delegate: self)
         playbackMetadataViewModel.favorited = favoriteStatusForSong[currentSong.title, default: false]
-        currentPlayer = DownloadedAudioPlayer(song: currentSong, scrubberViewModel: scrubberViewModel)
+        currentPlayer = DownloadedAudioPlayer(song: currentSong, scrubberViewModel: scrubberViewModel, playbackMetadataViewModel: playbackMetadataViewModel)
 
         if automaticallyStart {
             playbackMetadataViewModel.playing = true // If I have more time, I will make playbackMetadataViewModel listen to currentPlayer's rate so it can automatically update the playing state when the player starts/stops playing

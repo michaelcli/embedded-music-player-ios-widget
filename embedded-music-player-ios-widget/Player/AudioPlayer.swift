@@ -10,6 +10,7 @@ import AVFoundation
 public class DownloadedAudioPlayer {
     let song: Song
     let scrubberViewModel: ScrubberViewModel
+    let playbackMetadataViewModel: PlaybackMetadataViewModel
     
     let player: AVPlayer
     var timeObserverToken: Any?
@@ -17,9 +18,10 @@ public class DownloadedAudioPlayer {
     
     var repeating: Bool = false
     
-    public init?(song: Song, scrubberViewModel: ScrubberViewModel) {
+    public init?(song: Song, scrubberViewModel: ScrubberViewModel, playbackMetadataViewModel: PlaybackMetadataViewModel) {
         self.song = song
         self.scrubberViewModel = scrubberViewModel
+        self.playbackMetadataViewModel = playbackMetadataViewModel
         
         guard song.audioURL.count > 0,
         let url = Bundle.main.url(forResource: song.audioURL, withExtension: "mp3") else {
@@ -41,7 +43,10 @@ public class DownloadedAudioPlayer {
             self?.scrubberViewModel.playerUpdatedPlaybackTimestamp(to: seconds)
         }
         playerEndObserver = NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: player.currentItem, queue: .main) { [weak self] _ in
-            guard let repeating = self?.repeating, repeating == true else { return }
+            guard let repeating = self?.repeating, repeating == true else {
+                self?.playbackMetadataViewModel.playing = false
+                return
+            }
             
             print("[AudioPlayer] Looping back to start because repeating = true")
             self?.player.seek(to: CMTime.zero)
