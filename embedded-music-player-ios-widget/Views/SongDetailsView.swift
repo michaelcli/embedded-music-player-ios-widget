@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import MarqueeText
 
 @Observable
 public class Song {
@@ -56,16 +57,26 @@ struct SongDetailsView: View {
             Spacer()
             
             VStack(alignment: .leading) {
-                Text(song.title)
-                    .font(.custom("Roboto-Medium", size: 24))
-                    .frame(width: 312, height: 32, alignment: .leading)
+                MarqueeText(
+                    text: song.title,
+                    font: UIFont(name: "Roboto-Medium", size: 24)!,
+                    leftFade: 1,
+                    rightFade: 1,
+                    startDelay: 3
+                )
+                .frame(width: 312, height: 32, alignment: .leading)
                 
                 Spacer()
                 
-                Text(song.artistNames.joined(separator: ", "))
-                    .font(.custom("Roboto-Regular", size: 18))
-                    .foregroundStyle(Color.bar)
-                    .frame(width: 312, height: 24, alignment: .leading)
+                MarqueeText(
+                    text: song.artistNames.joined(separator: ", "),
+                    font: UIFont(name: "Roboto-Regular", size: 18)!,
+                    leftFade: 1,
+                    rightFade: 1,
+                    startDelay: 3
+                )
+                .foregroundStyle(Color.bar)
+                .frame(width: 312, height: 24, alignment: .leading)
             }
             .frame(width: 312, height: 66)
         }

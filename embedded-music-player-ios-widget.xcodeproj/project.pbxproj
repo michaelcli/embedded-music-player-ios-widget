@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		1CF9BF5A2ED2635B00D8BB34 /* MarqueeText in Frameworks */ = {isa = PBXBuildFile; productRef = 1CF9BF592ED2635B00D8BB34 /* MarqueeText */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		1C531FF22ED11C2200A15DAC /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -65,6 +69,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1CF9BF5A2ED2635B00D8BB34 /* MarqueeText in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -125,6 +130,7 @@
 			);
 			name = "embedded-music-player-ios-widget";
 			packageProductDependencies = (
+				1CF9BF592ED2635B00D8BB34 /* MarqueeText */,
 			);
 			productName = "embedded-music-player-ios-widget";
 			productReference = 1C531FE02ED11C2100A15DAC /* embedded-music-player-ios-widget.app */;
@@ -208,6 +214,9 @@
 			);
 			mainGroup = 1C531FD72ED11C2100A15DAC;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				1CF9BF582ED2635B00D8BB34 /* XCRemoteSwiftPackageReference "MarqueeText" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 1C531FE12ED11C2100A15DAC /* Products */;
 			projectDirPath = "";
@@ -606,6 +615,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		1CF9BF582ED2635B00D8BB34 /* XCRemoteSwiftPackageReference "MarqueeText" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/joekndy/MarqueeText";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1CF9BF592ED2635B00D8BB34 /* MarqueeText */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1CF9BF582ED2635B00D8BB34 /* XCRemoteSwiftPackageReference "MarqueeText" */;
+			productName = MarqueeText;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 1C531FD82ED11C2100A15DAC /* Project object */;
 }
