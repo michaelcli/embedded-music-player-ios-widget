@@ -8,7 +8,7 @@
 import SwiftUI
 
 @Observable
-public class PlayerViewModel {
+public class PlayerViewModel: PlaybackMetadataViewModelDelegate {
     var songs: [Song]
     
     // Current song
@@ -29,7 +29,7 @@ public class PlayerViewModel {
             return
         }
         scrubberViewModel = ScrubberViewModel(totalDuration: currentSong.duration)
-        playbackMetadataViewModel = PlaybackMetadataViewModel()
+        playbackMetadataViewModel = PlaybackMetadataViewModel(delegate: self)
     }
     
     public func skipToNext() {
@@ -84,10 +84,16 @@ struct PlayerView: View {
 #Preview {
     PlayerView(songs: [
         Song(
-            title: "Black Friday (pretty Like the Sun)",
+            title: "Black Friday (pretty like the sun)",
             artistNames: ["Lost Frequencies", "Tom Odell"],
             thumbnailURL: "https://i.scdn.co/image/ab67616d0000b273a0fab1c9bdfc54357ddb89a6",
             duration: 311
-        )
+        ),
+        Song(
+            title: "迷宫",
+            artistNames: ["step.jad"],
+            thumbnailURL: "https://i.ytimg.com/vi/aJHeYQ1CiKU/maxresdefault.jpg",
+            duration: 217
+        ),
     ])
 }

@@ -7,16 +7,33 @@
 
 import SwiftUI
 
+protocol PlaybackMetadataViewModelDelegate {
+    func skipToNext()
+    
+    func skipToPrevious()
+}
+
 @Observable
 class PlaybackMetadataViewModel {
+    let delegate: PlaybackMetadataViewModelDelegate?
+    
     var repeating: Bool
     var favorited: Bool
     var playing: Bool
 
-    init(repeating: Bool = false, favorited: Bool = false, playing: Bool = false) {
+    init(delegate: PlaybackMetadataViewModelDelegate? = nil, repeating: Bool = false, favorited: Bool = false, playing: Bool = false) {
+        self.delegate = delegate
         self.repeating = repeating
         self.favorited = favorited
         self.playing = playing
+    }
+    
+    func skipToNext() {
+        delegate?.skipToNext()
+    }
+    
+    func skipToPrevious() {
+        delegate?.skipToPrevious()
     }
 }
 
@@ -27,11 +44,11 @@ struct PlaybackButtonRow: View {
         HStack {
             RepeatButton(repeating: $playbackViewModel.repeating)
             Spacer()
-            SkipPreviousButton {}
+            SkipPreviousButton { playbackViewModel.skipToPrevious() }
             Spacer()
             PlayPauseButton(playing: $playbackViewModel.playing)
             Spacer()
-            SkipNextButton {}
+            SkipNextButton { playbackViewModel.skipToNext() }
             Spacer()
             FavoriteButton(favorited: $playbackViewModel.favorited)
         }

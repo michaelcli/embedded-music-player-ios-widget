@@ -39,15 +39,15 @@ struct SongDetailsView: View {
             
             VStack(alignment: .leading) {
                 Text(song.title)
-                    .font(.custom("", fixedSize: 32))
-                    .frame(width: 312, height: 32)
+                    .font(.custom("Roboto-VariableFont_wdth,wght", size: 24))
+                    .frame(width: 312, height: 32, alignment: .leading)
                 
                 Spacer()
                 
                 Text(song.artistNames.joined(separator: ", "))
-                    .font(.custom("", fixedSize: 24))
-                    .foregroundStyle(Color.bar2)
-                    .frame(width: 312, height: 24)
+                    .font(.custom("Roboto-VariableFont_wdth,wght", size: 18))
+                    .foregroundStyle(Color.bar)
+                    .frame(width: 312, height: 24, alignment: .leading)
             }
             .frame(width: 312, height: 66)
         }
@@ -57,7 +57,7 @@ struct SongDetailsView: View {
 
 #Preview {
     SongDetailsView(song: Song(
-        title: "Black Friday (pretty Like the Sun)",
+        title: "Black Friday (pretty like the sun)",
         artistNames: ["Lost Frequencies", "Tom Odell"],
         thumbnailURL: "https://i.scdn.co/image/ab67616d0000b273a0fab1c9bdfc54357ddb89a6",
         duration: 311))

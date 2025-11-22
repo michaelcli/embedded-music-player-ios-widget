@@ -83,9 +83,9 @@ struct ScrubberTimeLabel: View {
 
     var body: some View {
         Text(timeString)
-            .font(.caption2)
+            .font(.custom("Roboto-VariableFont_wdth,wght", size: 12))
             .foregroundStyle(Color.bar)
-            .frame(width: 26, height: 12)
+            .frame(width: 24, height: 12)
     }
 }
 
