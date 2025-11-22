@@ -15,14 +15,22 @@ protocol PlaybackMetadataViewModelDelegate {
     func play()
     
     func pause()
+    
+    func setRepeating(_ repeating: Bool)
 }
 
 @Observable
 class PlaybackMetadataViewModel {
     let delegate: PlaybackMetadataViewModelDelegate?
     
-    var repeating: Bool
+    var repeating: Bool {
+        didSet {
+            delegate?.setRepeating(repeating)
+        }
+    }
+    
     var favorited: Bool
+    
     var playing: Bool {
         didSet {
             if playing {

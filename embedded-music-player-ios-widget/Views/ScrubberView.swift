@@ -63,8 +63,8 @@ public class ScrubberViewModel {
     
     // MARK: - UI Rendering
     
-    var bufferedPercentage: Double {
-        Double(bufferedTimestamp) / Double(totalDuration)
+    var bufferedRatio: Double {
+        min(Double(bufferedTimestamp) / Double(totalDuration), 1.0)
     }
     
     var timestampDisplayName: String {
@@ -122,7 +122,7 @@ struct ScrubberView: View {
                 // Buffered duration
                 Rectangle()
                     .fill(Color.bar)
-                    .frame(width: scrubberLength * viewModel.bufferedPercentage, height: 2.4)
+                    .frame(width: scrubberLength * viewModel.bufferedRatio, height: 2.4)
 
                 // Scrubber
                 Slider(

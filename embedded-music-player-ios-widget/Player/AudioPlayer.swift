@@ -13,6 +13,9 @@ public class DownloadedAudioPlayer {
     
     let player: AVPlayer
     var timeObserverToken: Any?
+    var playerEndObserver: Any?
+    
+    var repeating: Bool = false
     
     public init?(song: Song, scrubberViewModel: ScrubberViewModel) {
         self.song = song
@@ -37,11 +40,21 @@ public class DownloadedAudioPlayer {
             
             self?.scrubberViewModel.playerUpdatedPlaybackTimestamp(to: seconds)
         }
+        playerEndObserver = NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: player.currentItem, queue: .main) { [weak self] _ in
+            guard let repeating = self?.repeating, repeating == true else { return }
+            
+            print("[AudioPlayer] Looping back to start because repeating = true")
+            self?.player.seek(to: CMTime.zero)
+            self?.player.play()
+        }
     }
     
     deinit {
         if let timeObserverToken {
             player.removeTimeObserver(timeObserverToken)
+        }
+        if let playerEndObserver {
+            NotificationCenter.default.removeObserver(playerEndObserver, name: .AVPlayerItemDidPlayToEndTime, object: player.currentItem)
         }
     }
     

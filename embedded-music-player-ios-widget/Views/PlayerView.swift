@@ -81,6 +81,10 @@ public class PlayerViewModel: PlaybackMetadataViewModelDelegate, ScrubberViewMod
         loadViewModelsAtCurrentSongIndex(automaticallyStart: true)
     }
     
+    func setRepeating(_ repeating: Bool) {
+        currentPlayer?.repeating = repeating
+    }
+    
     public var currentSong: Song? {
         guard currentSongIndex >= 0 && currentSongIndex < songs.count else {
             return nil
