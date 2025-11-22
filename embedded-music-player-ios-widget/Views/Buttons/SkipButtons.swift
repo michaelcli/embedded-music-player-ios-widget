@@ -15,8 +15,10 @@ struct SkipNextButton: View {
             skipAction()
         } label: {
             Image("skip.next")
-            .frame(width: 36, height: 36)
+            .resizable()
+            .frame(width: 30, height: 30)
         }
+        .frame(width: 36, height: 36)
         .buttonStyle(DepressingButton())
     }
 }
@@ -29,8 +31,10 @@ struct SkipPreviousButton: View {
             skipAction()
         } label: {
             Image("skip.previous")
-            .frame(width: 36, height: 36)
+            .resizable()
+            .frame(width: 30, height: 30)
         }
+        .frame(width: 36, height: 36)
         .buttonStyle(DepressingButton())
     }
 }

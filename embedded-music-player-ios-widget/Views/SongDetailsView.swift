@@ -29,11 +29,13 @@ struct SongDetailsView: View {
         HStack {
             AsyncImage(url: URL(string: song.thumbnailURL)) { image in
                 image.resizable()
-                    .scaledToFit()
+                    .scaledToFill()
                     .frame(width: 88, height: 88)
+                    .clipped()
             } placeholder: {
                 
             }
+            .clipShape(RoundedRectangle(cornerRadius: 2))
             
             Spacer()
             

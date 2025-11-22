@@ -15,9 +15,11 @@ struct FavoriteButton: View {
             favorited.toggle()
         } label: {
             Image(favorited ? "favorite.fill" : "favorite")
-                .frame(width: 36, height: 36)
+                .resizable()
+                .frame(width: 24, height: 24)
         }
         .buttonStyle(DepressingButton())
+        .frame(width: 36, height: 36)
     }
 }
 

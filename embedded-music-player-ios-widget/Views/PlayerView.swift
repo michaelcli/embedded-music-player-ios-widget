@@ -95,5 +95,11 @@ struct PlayerView: View {
             thumbnailURL: "https://i.ytimg.com/vi/aJHeYQ1CiKU/maxresdefault.jpg",
             duration: 217
         ),
+        Song(
+            title: "Sjonglerer",
+            artistNames: ["Bausa"],
+            thumbnailURL: "https://i.scdn.co/image/ab67616d0000b27381b093e7cf8fa9bf601f68ae",
+            duration: 175
+        ),
     ])
 }

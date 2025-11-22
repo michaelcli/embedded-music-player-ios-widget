@@ -15,9 +15,11 @@ struct RepeatButton: View {
             repeating.toggle()
         } label: {
             Image(repeating ? "repeat.on" : "repeat.off")
-                .frame(width: 36, height: 36)
+                .resizable()
+                .frame(width: 24, height: 24)
         }
         .buttonStyle(DepressingButton())
+        .frame(width: 36, height: 36)
     }
 }
 
