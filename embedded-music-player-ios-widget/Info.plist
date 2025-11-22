@@ -4,8 +4,12 @@
 <dict>
 	<key>UIAppFonts</key>
 	<array>
-		<string>Roboto-Italic-VariableFont_wdth,wght.tff</string>
-		<string>Roboto-VariableFont_wdth,wght.tff</string>
+		<string>Roboto-Medium.ttf</string>
+		<string>ScienceGothic-Bold.ttf</string>
+		<string>Roboto-SemiBold.ttf</string>
+		<string>Roboto-Regular.ttf</string>
+		<string>Roboto-Italic-VariableFont_wdth,wght.ttf</string>
+		<string>Roboto-VariableFont_wdth,wght.ttf</string>
 	</array>
 </dict>
 </plist>

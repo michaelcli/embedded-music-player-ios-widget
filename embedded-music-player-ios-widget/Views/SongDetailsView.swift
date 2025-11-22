@@ -41,13 +41,13 @@ struct SongDetailsView: View {
             
             VStack(alignment: .leading) {
                 Text(song.title)
-                    .font(.custom("Roboto-VariableFont_wdth,wght", size: 24))
+                    .font(.custom("Roboto-Medium", size: 24))
                     .frame(width: 312, height: 32, alignment: .leading)
                 
                 Spacer()
                 
                 Text(song.artistNames.joined(separator: ", "))
-                    .font(.custom("Roboto-VariableFont_wdth,wght", size: 18))
+                    .font(.custom("Roboto-Regular", size: 18))
                     .foregroundStyle(Color.bar)
                     .frame(width: 312, height: 24, alignment: .leading)
             }
