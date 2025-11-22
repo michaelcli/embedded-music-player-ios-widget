@@ -17,6 +17,9 @@ public class PlayerViewModel: PlaybackMetadataViewModelDelegate, ScrubberViewMod
     var scrubberViewModel: ScrubberViewModel = ScrubberViewModel(totalDuration: 0)
     var playbackMetadataViewModel: PlaybackMetadataViewModel = PlaybackMetadataViewModel()
     
+    // Locally store favorite state, but in production this would be synced on the server side
+    var favoriteStatusForSong: [String: Bool] = [:]
+    
     public init(songs: [Song], currentSongIndex: Int = 0) {
         self.songs = songs
         self.currentSongIndex = currentSongIndex
@@ -31,6 +34,7 @@ public class PlayerViewModel: PlaybackMetadataViewModelDelegate, ScrubberViewMod
         }
         scrubberViewModel = ScrubberViewModel(totalDuration: currentSong.duration, delegate: self)
         playbackMetadataViewModel = PlaybackMetadataViewModel(delegate: self)
+        playbackMetadataViewModel.favorited = favoriteStatusForSong[currentSong.title, default: false]
         currentPlayer = DownloadedAudioPlayer(song: currentSong, scrubberViewModel: scrubberViewModel)
 
         if automaticallyStart {
@@ -51,7 +55,14 @@ public class PlayerViewModel: PlaybackMetadataViewModelDelegate, ScrubberViewMod
         await currentPlayer?.seek(to: seconds)
     }
     
+    private func saveCurrentSongStatus() {
+        guard let currentSong else { return }
+
+        favoriteStatusForSong[currentSong.title] = playbackMetadataViewModel.favorited
+    }
+    
     public func skipToNext() {
+        saveCurrentSongStatus()
         currentSongIndex += 1
         if currentSongIndex >= songs.count {
             currentSongIndex = 0
@@ -61,6 +72,7 @@ public class PlayerViewModel: PlaybackMetadataViewModelDelegate, ScrubberViewMod
     }
     
     public func skipToPrevious() {
+        saveCurrentSongStatus()
         currentSongIndex -= 1
         if currentSongIndex < 0 {
             currentSongIndex = songs.count - 1
