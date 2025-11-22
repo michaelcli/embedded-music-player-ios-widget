@@ -13,6 +13,7 @@ public class PlayerViewModel: PlaybackMetadataViewModelDelegate {
     
     // Current song
     var currentSongIndex: Int = 0
+    var currentPlayer: DownloadedAudioPlayer? = nil
     var scrubberViewModel: ScrubberViewModel = ScrubberViewModel(totalDuration: 0)
     var playbackMetadataViewModel: PlaybackMetadataViewModel = PlaybackMetadataViewModel()
     
@@ -30,6 +31,15 @@ public class PlayerViewModel: PlaybackMetadataViewModelDelegate {
         }
         scrubberViewModel = ScrubberViewModel(totalDuration: currentSong.duration)
         playbackMetadataViewModel = PlaybackMetadataViewModel(delegate: self)
+        currentPlayer = DownloadedAudioPlayer(song: currentSong, scrubberViewModel: scrubberViewModel)
+    }
+    
+    public func play() {
+        currentPlayer?.play()
+    }
+    
+    public func pause() {
+        currentPlayer?.pause()
     }
     
     public func skipToNext() {
@@ -68,7 +78,6 @@ struct PlayerView: View {
             SongDetailsView(song: viewModel.currentSong!)
             Spacer()
             ScrubberView(scrubberLength: 416, viewModel: $viewModel.scrubberViewModel)
-            Spacer()
             PlaybackButtonRow(playbackViewModel: $viewModel.playbackMetadataViewModel)
         }
         .frame(width: 416, height: 233)
@@ -87,18 +96,21 @@ struct PlayerView: View {
             title: "Black Friday (pretty like the sun)",
             artistNames: ["Lost Frequencies", "Tom Odell"],
             thumbnailURL: "https://i.scdn.co/image/ab67616d0000b273a0fab1c9bdfc54357ddb89a6",
-            duration: 311
+            audioURL: "Amazing Grace",
+            duration: 114
         ),
         Song(
             title: "迷宫",
             artistNames: ["step.jad"],
             thumbnailURL: "https://i.ytimg.com/vi/aJHeYQ1CiKU/maxresdefault.jpg",
-            duration: 217
+            audioURL: "Bollywood Groove",
+            duration: 150
         ),
         Song(
             title: "Sjonglerer",
             artistNames: ["Bausa"],
             thumbnailURL: "https://i.scdn.co/image/ab67616d0000b27381b093e7cf8fa9bf601f68ae",
+            audioURL: "Lukewarm Banjo",
             duration: 175
         ),
     ])

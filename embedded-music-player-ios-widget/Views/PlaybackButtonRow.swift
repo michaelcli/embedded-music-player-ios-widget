@@ -11,6 +11,10 @@ protocol PlaybackMetadataViewModelDelegate {
     func skipToNext()
     
     func skipToPrevious()
+    
+    func play()
+    
+    func pause()
 }
 
 @Observable
@@ -19,7 +23,15 @@ class PlaybackMetadataViewModel {
     
     var repeating: Bool
     var favorited: Bool
-    var playing: Bool
+    var playing: Bool {
+        didSet {
+            if playing {
+                delegate?.play()
+            } else {
+                delegate?.pause()
+            }
+        }
+    }
 
     init(delegate: PlaybackMetadataViewModelDelegate? = nil, repeating: Bool = false, favorited: Bool = false, playing: Bool = false) {
         self.delegate = delegate

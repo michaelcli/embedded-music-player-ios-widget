@@ -12,12 +12,14 @@ public class Song {
     let title: String
     let artistNames: [String]
     let thumbnailURL: String
+    let audioURL: String
     let duration: Double // Seconds
 
-    init(title: String, artistNames: [String], thumbnailURL: String, duration: Double) {
+    init(title: String, artistNames: [String], thumbnailURL: String, audioURL: String, duration: Double) {
         self.title = title
         self.artistNames = artistNames
         self.thumbnailURL = thumbnailURL
+        self.audioURL = audioURL
         self.duration = duration
     }
 }
@@ -62,5 +64,6 @@ struct SongDetailsView: View {
         title: "Black Friday (pretty like the sun)",
         artistNames: ["Lost Frequencies", "Tom Odell"],
         thumbnailURL: "https://i.scdn.co/image/ab67616d0000b273a0fab1c9bdfc54357ddb89a6",
+        audioURL: "",
         duration: 311))
 }
