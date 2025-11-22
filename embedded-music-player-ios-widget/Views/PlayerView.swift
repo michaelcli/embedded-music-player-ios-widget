@@ -47,8 +47,8 @@ public class PlayerViewModel: PlaybackMetadataViewModelDelegate, ScrubberViewMod
         currentPlayer?.pause()
     }
     
-    public func seek(to seconds: Double) {
-        currentPlayer?.seek(to: seconds)
+    public func seek(to seconds: Double) async {
+        await currentPlayer?.seek(to: seconds)
     }
     
     public func skipToNext() {

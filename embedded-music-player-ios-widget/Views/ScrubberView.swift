@@ -8,7 +8,7 @@
 import SwiftUI
 
 public protocol ScrubberViewModelDelegate {
-    func seek(to seconds: Double)
+    func seek(to seconds: Double) async
 }
 
 @Observable
@@ -33,21 +33,32 @@ public class ScrubberViewModel {
     
     func playerUpdatedPlaybackTimestamp(to timestamp: Double) {
         guard isScrubbing == false else {
-            // Ignore playback timestamp updates when scrubbing to isolate UI slider updates - when scrubbing finishes, the view model will issue seek to player at the final playbackTimestamp position
+            // Ignore playback timestamp updates until scrubbing and seek finishes, otherwise the scrubber bar will glitch as the player continues to send playback timestamp updates at the old position
+            print("[ScrubberViewModel] Ignoring updated playback timestamp \(timestamp) because scrubbing in progress")
             return
         }
         playbackTimestamp = timestamp
+
+        // Mock the buffering, since audio is downloaded
+        let bufferedSeconds = min(timestamp * 2, timestamp + 10)
+        bufferedTimestamp = bufferedSeconds
     }
     
     // MARK: - Seeking
     
     func seekDidStart() {
+        print("[ScrubberViewModel] Scrubbing started")
+        // Ignore playback timestamp updates until scrubbing and seek finishes, otherwise the scrubber bar will glitch as the player continues to send playback timestamp updates at the old position
         isScrubbing = true
     }
     
     func seekDidFinish(at playbackTimestamp: Double) {
-        delegate?.seek(to: playbackTimestamp)
-        isScrubbing = false
+        Task { @MainActor in
+            self.playbackTimestamp = playbackTimestamp
+            await delegate?.seek(to: playbackTimestamp)
+            isScrubbing = false
+            print("[ScrubberViewModel] Scrubbing finished")
+        }
     }
     
     // MARK: - UI Rendering

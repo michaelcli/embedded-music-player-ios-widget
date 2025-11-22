@@ -32,12 +32,10 @@ public class DownloadedAudioPlayer {
         timeObserverToken = player.addPeriodicTimeObserver(forInterval: CMTime(seconds: 0.5, preferredTimescale: CMTimeScale(NSEC_PER_SEC)), queue: DispatchQueue.main) { [weak self] progressTime in
             // Update scrubber's playback time every 500ms
             let seconds = CMTimeGetSeconds(progressTime)
-            let bufferedSeconds = min(seconds * 2, seconds + 10) // Mock the buffering, since audio is downloaded
 
-            print("[AudioPlayer] Playback time: \(seconds), Buffered time: \(bufferedSeconds)")
+            print("[AudioPlayer] Playback time: \(seconds)")
             
-            self?.scrubberViewModel.playbackTimestamp = seconds
-            self?.scrubberViewModel.bufferedTimestamp = bufferedSeconds
+            self?.scrubberViewModel.playerUpdatedPlaybackTimestamp(to: seconds)
         }
     }
     
@@ -57,10 +55,8 @@ public class DownloadedAudioPlayer {
         print("[AudioPlayer] Player is paused")
     }
     
-    public func seek(to seconds: Double) {
-        Task {
-            print("[AudioPlayer] Player is seeking to \(seconds)")
-            self.player.seek(to: CMTime(seconds: seconds, preferredTimescale: CMTimeScale(NSEC_PER_SEC)))
-        }
+    public func seek(to seconds: Double) async {
+        print("[AudioPlayer] Player is seeking to \(seconds)")
+        await self.player.seek(to: CMTime(seconds: seconds, preferredTimescale: CMTimeScale(NSEC_PER_SEC)))
     }
 }
