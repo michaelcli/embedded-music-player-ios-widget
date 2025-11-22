@@ -8,7 +8,7 @@
 import SwiftUI
 
 @Observable
-public class PlayerViewModel: PlaybackMetadataViewModelDelegate {
+public class PlayerViewModel: PlaybackMetadataViewModelDelegate, ScrubberViewModelDelegate {
     var songs: [Song]
     
     // Current song
@@ -23,15 +23,20 @@ public class PlayerViewModel: PlaybackMetadataViewModelDelegate {
         loadViewModelsAtCurrentSongIndex()
     }
     
-    public func loadViewModelsAtCurrentSongIndex() {
+    public func loadViewModelsAtCurrentSongIndex(automaticallyStart: Bool = false) {
         guard let currentSong else {
             scrubberViewModel = ScrubberViewModel(totalDuration: 0)
             playbackMetadataViewModel = PlaybackMetadataViewModel()
             return
         }
-        scrubberViewModel = ScrubberViewModel(totalDuration: currentSong.duration)
+        scrubberViewModel = ScrubberViewModel(totalDuration: currentSong.duration, delegate: self)
         playbackMetadataViewModel = PlaybackMetadataViewModel(delegate: self)
         currentPlayer = DownloadedAudioPlayer(song: currentSong, scrubberViewModel: scrubberViewModel)
+
+        if automaticallyStart {
+            playbackMetadataViewModel.playing = true // If I have more time, I will make playbackMetadataViewModel listen to currentPlayer's rate so it can automatically update the playing state when the player starts/stops playing
+            currentPlayer?.play()
+        }
     }
     
     public func play() {
@@ -42,12 +47,17 @@ public class PlayerViewModel: PlaybackMetadataViewModelDelegate {
         currentPlayer?.pause()
     }
     
+    public func seek(to seconds: Double) {
+        currentPlayer?.seek(to: seconds)
+    }
+    
     public func skipToNext() {
         currentSongIndex += 1
         if currentSongIndex >= songs.count {
             currentSongIndex = 0
         }
-        loadViewModelsAtCurrentSongIndex()
+        // Starting playing the new song automatically
+        loadViewModelsAtCurrentSongIndex(automaticallyStart: true)
     }
     
     public func skipToPrevious() {
@@ -55,7 +65,8 @@ public class PlayerViewModel: PlaybackMetadataViewModelDelegate {
         if currentSongIndex < 0 {
             currentSongIndex = songs.count - 1
         }
-        loadViewModelsAtCurrentSongIndex()
+        // Starting playing the new song automatically
+        loadViewModelsAtCurrentSongIndex(automaticallyStart: true)
     }
     
     public var currentSong: Song? {
@@ -111,7 +122,7 @@ struct PlayerView: View {
             artistNames: ["Bausa"],
             thumbnailURL: "https://i.scdn.co/image/ab67616d0000b27381b093e7cf8fa9bf601f68ae",
             audioURL: "Lukewarm Banjo",
-            duration: 175
+            duration: 32
         ),
     ])
 }

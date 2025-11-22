@@ -7,18 +7,26 @@
 
 import SwiftUI
 
+public protocol ScrubberViewModelDelegate {
+    func seek(to seconds: Double)
+}
+
 @Observable
 public class ScrubberViewModel {
+    let delegate: ScrubberViewModelDelegate?
+    
     let totalDuration: Double // Seconds
     var playbackTimestamp: Double // Seconds
     var bufferedTimestamp: Double // Seconds
 
     var isScrubbing: Bool = false
     
-    init(totalDuration: Double, playbackTimestamp: Double = 0, bufferedTimestamp: Double = 0) {
+    init(totalDuration: Double, playbackTimestamp: Double = 0, bufferedTimestamp: Double = 0, delegate: ScrubberViewModelDelegate? = nil) {
         self.totalDuration = totalDuration
         self.playbackTimestamp = playbackTimestamp
         self.bufferedTimestamp = bufferedTimestamp
+        
+        self.delegate = delegate
     }
     
     // MARK: - AVFoundation Updates
@@ -38,7 +46,7 @@ public class ScrubberViewModel {
     }
     
     func seekDidFinish(at playbackTimestamp: Double) {
-        // Issue seek
+        delegate?.seek(to: playbackTimestamp)
         isScrubbing = false
     }
     

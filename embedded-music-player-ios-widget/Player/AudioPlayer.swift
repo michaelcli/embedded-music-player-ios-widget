@@ -23,6 +23,11 @@ public class DownloadedAudioPlayer {
             return nil
         }
         
+        do {
+            try AVAudioSession.sharedInstance().setCategory(.playback)
+        } catch {
+            return nil
+        }
         player = AVPlayer(url: url)
         timeObserverToken = player.addPeriodicTimeObserver(forInterval: CMTime(seconds: 0.5, preferredTimescale: CMTimeScale(NSEC_PER_SEC)), queue: DispatchQueue.main) { [weak self] progressTime in
             // Update scrubber's playback time every 500ms
@@ -33,6 +38,12 @@ public class DownloadedAudioPlayer {
             
             self?.scrubberViewModel.playbackTimestamp = seconds
             self?.scrubberViewModel.bufferedTimestamp = bufferedSeconds
+        }
+    }
+    
+    deinit {
+        if let timeObserverToken {
+            player.removeTimeObserver(timeObserverToken)
         }
     }
     
