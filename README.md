@@ -6,34 +6,49 @@ This is an embedded music player component prototype made for iOS/iPadOS using S
 
 ### Playback Controls: Initiating playback, pausing playback, skipping between audio tracks in the playlist
 
-Playing and Pausing:
+#### Playing and Pausing:
+
+The component can play and pause the current audio track.
 
 ![ScreenRecording_11-23-202511-15-53_1-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/884cf0c6-05d2-45c6-9e8b-a039c6c19958)
 
 Higher quality video: https://github.com/user-attachments/assets/6c433f7c-ac61-4d54-acbd-4e5d412ae2fa
 
-Skipping between audio tracks:
+
+
+#### Skipping between audio tracks:
+
+The component can navigate between tracks in the playlist.
 
 ![ScreenRecording_11-23-202511-17-31_1-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/8f7ef5d2-ad1e-4a0b-a44b-2c2a911beb0a)
 
 Higher quality video: https://github.com/user-attachments/assets/31b33e3c-32f1-4a42-9cb4-965b3562666b
 
 
+
 ### Scrubbing: Scrubbing to different locations in the timeline of the currently playing track
+
+The component provides scrubbing capabilities for the user to scrub to any point in the currently playing audio track's timeline.
 
 ![ScreenRecording_11-23-202511-24-10_1-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/e3783545-1b02-4e40-90b6-b1276998fb59)
 
 Higher quality video: https://github.com/user-attachments/assets/86695a74-4edb-4745-9feb-3b17b1b8be0c
 
 
+
 ### Looping: Setting the player to repeat the current track in a loop
+
+The component lets the user enable a looping/repeat setting for the currently playing audio track that will make it loop back to the start once it finishes playing.
 
 ![ScreenRecording_11-23-202511-31-22_1-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/42f80bc7-511b-458c-8c01-7def3f016a34)
 
 Higher quality video: https://github.com/user-attachments/assets/4a8c49a7-f627-4041-8aa1-0fcf340b228c
 
 
+
 ### Favoriting: Favoriting a track and having that state persist when skipping to another track and coming back to the favorited track
+
+The component lets the user perform a positive feedback action on the currently playing audio track that marks the track as "favorited"/"liked". This state will persist if the user navigates away from the track.
 
 ![ScreenRecording_11-23-202511-33-17_1-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/e03fcec9-9e77-42a4-afdd-977b5caa47e8)
 
