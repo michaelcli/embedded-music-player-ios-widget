@@ -4,57 +4,61 @@ This is an embedded music player component prototype made for iOS/iPadOS using S
 
 ## Features
 
-### Playback Controls: Initiating playback, pausing playback, skipping between audio tracks in the playlist
-
-#### Playing and Pausing:
+### Playing and Pausing:
 
 The component can play and pause the current audio track.
 
 ![ScreenRecording_11-23-202511-15-53_1-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/884cf0c6-05d2-45c6-9e8b-a039c6c19958)
 
-Higher quality video: https://github.com/user-attachments/assets/6c433f7c-ac61-4d54-acbd-4e5d412ae2fa
+- Higher quality video: https://github.com/user-attachments/assets/6c433f7c-ac61-4d54-acbd-4e5d412ae2fa  
 
+<br />
+<br />
 
-
-#### Skipping between audio tracks:
+### Navigating within the playlist:
 
 The component can navigate between tracks in the playlist.
 
 ![ScreenRecording_11-23-202511-17-31_1-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/8f7ef5d2-ad1e-4a0b-a44b-2c2a911beb0a)
 
-Higher quality video: https://github.com/user-attachments/assets/31b33e3c-32f1-4a42-9cb4-965b3562666b
+- Higher quality video: https://github.com/user-attachments/assets/31b33e3c-32f1-4a42-9cb4-965b3562666b
 
+<br />
+<br />
 
-
-### Scrubbing: Scrubbing to different locations in the timeline of the currently playing track
+### Scrubbing:
 
 The component provides scrubbing capabilities for the user to scrub to any point in the currently playing audio track's timeline.
 
 ![ScreenRecording_11-23-202511-24-10_1-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/e3783545-1b02-4e40-90b6-b1276998fb59)
 
-Higher quality video: https://github.com/user-attachments/assets/86695a74-4edb-4745-9feb-3b17b1b8be0c
+- Higher quality video: https://github.com/user-attachments/assets/86695a74-4edb-4745-9feb-3b17b1b8be0c
 
+<br />
+<br />
 
-
-### Looping: Setting the player to repeat the current track in a loop
+### Looping:
 
 The component lets the user enable a looping/repeat setting for the currently playing audio track that will make it loop back to the start once it finishes playing.
 
 ![ScreenRecording_11-23-202511-31-22_1-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/42f80bc7-511b-458c-8c01-7def3f016a34)
 
-Higher quality video: https://github.com/user-attachments/assets/4a8c49a7-f627-4041-8aa1-0fcf340b228c
+- Higher quality video: https://github.com/user-attachments/assets/4a8c49a7-f627-4041-8aa1-0fcf340b228c
 
+<br />
+<br />
 
-
-### Favoriting: Favoriting a track and having that state persist when skipping to another track and coming back to the favorited track
+### Favoriting:
 
 The component lets the user perform a positive feedback action on the currently playing audio track that marks the track as "favorited"/"liked". This state will persist if the user navigates away from the track.
 
 ![ScreenRecording_11-23-202511-33-17_1-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/e03fcec9-9e77-42a4-afdd-977b5caa47e8)
 
-Higher quality video: https://github.com/user-attachments/assets/c5e72fd9-a64e-463a-ba5f-405e3ef61f88
+- Higher quality video: https://github.com/user-attachments/assets/c5e72fd9-a64e-463a-ba5f-405e3ef61f88
 
-
+<br />
+<br />
+<br />
 
 ## Considerations
 
@@ -66,9 +70,10 @@ One component that I didn't have time to make more dynamic is the scrubber thumb
 
 ![ScreenRecording_11-23-202511-34-51_1-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/d9dabaf3-65fb-45ed-b621-425f09216557)
 
-Higher quality video: https://github.com/user-attachments/assets/545aa535-e937-42e1-91c0-c540ac0f3d65
+- Higher quality video: https://github.com/user-attachments/assets/545aa535-e937-42e1-91c0-c540ac0f3d65
 
-
+<br />
+<br />
 
 ### Text Wrapping
 
@@ -78,9 +83,10 @@ Intuitively, I feel that adding a marquee effect for the track title makes sense
 
 ![ScreenRecording_11-23-202511-36-01_1-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/ff874104-8724-4aac-9f24-507c8155b5d9)
 
-Higher quality video: https://github.com/user-attachments/assets/351f7c53-76cb-4e61-b85b-93f0f37749bd
+- Higher quality video: https://github.com/user-attachments/assets/351f7c53-76cb-4e61-b85b-93f0f37749bd
 
-
+<br />
+<br />
 
 
 
